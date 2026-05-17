@@ -1,833 +1,919 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
- <link rel="icon" type="image/webp" href="assets/Logo/Logo InCitta.png">
- 
-<!-- Preconnect pour améliorer les performances des ressources externes -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdnjs.cloudflare.com">
- 
- <!-- DNS prefetch : garder seulement les origines réellement utilisées -->
- 
- <!-- Preload des ressources critiques -->
- <link rel="preload" href="assets/Logo/Logo InCitta.png" as="image" fetchpriority="high">
- <!-- background images removed from preload -->
-<link rel="preload" href="styles.css" as="style">
-    <link rel="stylesheet" href="styles.css">
- 
- <!-- CSS critique inline pour le rendu initial (above-the-fold) -->
- <style>
- /* Reset minimal pour le rendu initial */
- *{margin:0;padding:0;box-sizing:border-box}
- :root{--primary-color:#003333;--secondary-color:#006666;--white:#ffffff;--dark-color:#030303}
-body{font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#000000;background:#f6f6f6;padding-top:0}
-  /* SEO : contenu présent mais non affiché (utile pour le référencement). */
-  .seo-only{
-    position:absolute!important;
-    width:1px!important;
-    height:1px!important;
-    padding:0!important;
-    margin:-1px!important;
-    overflow:hidden!important;
-    clip:rect(0,0,0,0)!important;
-    white-space:nowrap!important;
-    border:0!important;
-  }
-  /* Navbar critique */
-  .navbar{position:fixed;top:0;left:0;right:0;width:100%;background:transparent;backdrop-filter:blur(10px);z-index:2000;padding:0.9rem 0;box-shadow:none}
-  /* Let styles.css control nav-container sizing; keep only flex alignment here */
-  .nav-container{display:flex;justify-content:space-between;align-items:center;gap:1rem}
-  .logo-img{height:auto;max-height:47.5px;width:auto;object-fit:contain}
-  /* Hero critique */
-  .hero{position:relative;z-index:2500;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;text-align:left;overflow:visible;margin-top:0;padding-top:0}
-  .hero-background{position:absolute;inset:0;z-index:1}
-  /* Fond via pseudo-élément pour pouvoir régler l'opacité sans affecter le contenu */
-  .hero-background::before{content:'';position:absolute;inset:0;background-image:url('assets/images/fond_carteIGN_Stq_hq.webp');background-size:cover;background-position:center center;filter:brightness(0.98) contrast(1.05);opacity:0.8;z-index:1}
-  /* fallback to lighter image on small viewports for performance */
-  @media (max-width:900px){.hero-background::before{background-image:url('assets/images/fond_carteIGN_Stq_small.webp');background-size:cover}}
-  .hero-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:none !important;display:none !important;z-index:2}
-  .hero-content{position:relative;z-index:3;width:100%;max-width:1200px;margin:0 auto;padding:0 20px;}
-  .hero-logo{max-width:420px;height:auto;display:block;margin-top:1.25rem;filter:none}
-  .hero-description{font-size:1.05rem;color:#000000;font-style:normal;margin-bottom:0.75rem;max-width:1000px;margin-left:auto;margin-right:auto;text-shadow:none}
-  /* Bloc d'accompagnement (séparé) */
-  .support-block{max-width:1100px;margin:1.5rem auto;padding:1.25rem 20px;background:#ffffff;border-left:4px solid var(--primary-color);box-shadow:0 10px 28px rgba(0,0,0,0.08);border-radius:18px;color:#000;font-size:1.05rem}
-  .support-block h3{margin:0 0 0.5rem;color:var(--primary-color);font-family:'Playfair Display',serif;font-size:1.25rem}
-  .support-block p{margin:0}
-  /* Accompagnement layout (trois colonnes) */
-  .accompagnement-section{padding:2rem 0;background:transparent;border-top:none}
-  .accompagnement-content{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;max-width:1200px;margin:0 auto;padding:0 20px}
-  .accompagnement-image{flex:0 0 auto;display:flex;align-items:center;justify-content:center}
-  /* image droite agrandie de 20% : 12cm * 1.2 = 14.4cm */
-  .accompagnement-image img{width:14.4cm;height:14.4cm;object-fit:contain;display:block}
-  /* Grand bandeau « InCitta vous accompagne… » uniquement (pas les blocs service financement) */
-  .accompagnement-section:not(.service-block) .accompagnement-text{flex:1;text-align:center;font-size:32px;font-weight:700;color:var(--primary-color);line-height:1.05;padding:0 1rem}
-  @media (max-width:900px){
-    .accompagnement-content{flex-direction:column;align-items:center;text-align:center}
-    /* mobile: 9cm * 1.2 = 10.8cm */
-    .accompagnement-image img{width:10.8cm;height:10.8cm}
-    .accompagnement-section:not(.service-block) .accompagnement-text{font-size:22px;padding:1rem 0}
-  }
-  /* CTA pour téléchargement PDF */
-  .accompagnement-cta{margin-top:0.75rem}
-  .btn-download{background:var(--secondary-color);color:var(--white);padding:0.5rem 1rem;border-radius:6px;text-decoration:none;display:inline-block}
-  .btn-download:hover{background:var(--primary-color)}
-  /* Forcer le style des paragraphes internes pour qu'ils correspondent aux autres sections */
-  .accompagnement-section:not(.service-block) .accompagnement-text .development-paragraph {
-    font-size:18px;
-    margin:0;
-    color:#000;
-    line-height:1.5;
-    font-weight:300;
-    font-family:'Inter',system-ui,-apple-system,sans-serif;
-    text-align:justify;
-    text-justify:inter-word;
-    text-align-last:right;
-  }
-  /* Section développement territorial */
-  .development-section{padding:2rem 0;background:transparent}
-  .development-content{display:flex;align-items:center;gap:1.25rem;max-width:1200px;margin:0 auto;padding:0 20px;justify-content:space-between}
-  .development-text{flex:1}
-  .development-title{margin:0 0 0.5rem}
-  .development-paragraph{font-size:18px;margin:0;color:#000;line-height:1.5;font-weight:300;font-family:'Inter',system-ui,-apple-system,sans-serif}
-  .development-image{flex:0 0 auto}
-  .development-image img{width:8cm;height:8cm;object-fit:cover;display:block}
-  @media (max-width:900px){
-    .development-content{flex-direction:column;align-items:center;text-align:center}
-    .development-image img{width:6cm;height:6cm}
-    .development-paragraph{font-size:16px;font-weight:300;font-family:'Inter',system-ui,-apple-system,sans-serif}
-  }
-  .development-text { position: relative; padding-bottom: 3.5rem; }
-  .development-cta { position: absolute; right: 0; bottom: 0; }
-  .rounded-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 48px;
-    height: 44px;
-    padding: 0 .9rem;
-    border-radius: 999px;
-    border: 2px solid var(--secondary-color);
-    background: transparent;
-    color: var(--secondary-color);
-    text-decoration: none;
-    transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
-  }
-  .rounded-cta:hover { background: var(--primary-color); color: #fff; border-color: var(--primary-color); transform: translateY(-1px); }
-  /* Assurer que les boutons "Voir plus" dans l'accompagnement ont exactement le même rendu */
-  .accompagnement-cta .rounded-cta,
-  .development-cta .rounded-cta,
-  .participation-cta .rounded-cta {
-    border: 2px solid var(--secondary-color);
-    background: transparent;
-    color: var(--secondary-color);
-    height:44px;
-    padding: 0 .9rem;
-    border-radius:999px;
-    font-size:16px;
-    font-weight:400;
-    line-height:1;
-  }
-  /* Section participation / concertation */
-  .participation-section{padding:2rem 0;background:transparent}
-  .participation-content{display:flex;align-items:center;gap:1.25rem;max-width:1200px;margin:0 auto;padding:0 20px;justify-content:space-between}
-  .participation-image{flex:0 0 auto}
-  .participation-image img{width:8cm;height:8cm;object-fit:cover;border-radius:12px;display:block}
-  .participation-text{flex:1}
-  .participation-title{margin:0 0 0.5rem}
-  .participation-paragraph{font-size:18px;margin:0;color:#000;line-height:1.5;font-weight:400;font-family:system-ui,-apple-system,sans-serif}
-  /* Forcer l'opacité du fond du hero à 80% */
-  .hero-background::before{opacity:0.8 !important}
-  @media (max-width:900px){
-    .participation-content{flex-direction:column;align-items:center;text-align:center}
-    .participation-image img{width:6cm;height:6cm}
-    .participation-paragraph{font-size:16px;font-weight:400;font-family:system-ui,-apple-system,sans-serif}
-  }
-  /* Justifier les textes et les aligner côté image */
-  .participation-text,
-  .evaluation-text,
-  .accompagnement-text,
-  .development-text {
-    text-align: justify;
-    text-justify: inter-word;
-  }
-  /* Lorsque l'image est à gauche (image + texte), aligner le texte vers la gauche (côté image) */
-  .participation-content .participation-text {
-    text-align-last: left;
-  }
-  /* Texte à gauche, image à droite (évaluation en page d'accueil) : dernière ligne vers l’image */
-  .evaluation-content .evaluation-text {
-    text-align-last: right;
-  }
-  /* Texte + image à droite (développement territorial) : dernière ligne vers l’image */
-  .development-content .development-text {
-    text-align-last: right;
-  }
-  /* Financement : image à gauche, texte à droite — dernière ligne vers la gauche (vers l’image) */
-  .service-block.accompagnement-section .accompagnement-content .accompagnement-text {
-    text-align: justify;
-    text-justify: inter-word;
-    text-align-last: left;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ronan Ottini — Portfolio | Stratégie Territoriale, Design &amp; Développement</title>
+    <meta name="description" content="Portfolio de Ronan Ottini : stratégie territoriale, concertation, design graphique, développement web fullstack et solutions numériques innovantes.">
+    <meta name="keywords" content="Ronan Ottini, portfolio, développement web, fullstack, designer, concertation citoyenne, urbanisme, UI UX, ingénierie territoriale, InConcertta">
+    <meta name="author" content="Ronan Ottini">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Ronan Ottini — Expert en Ingénierie Territoriale, Design &amp; Développement Web">
+    <meta property="og:description" content="Expert en stratégies territoriales et concepteur de solutions numériques. J'accompagne la transformation des territoires par une approche transversale.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
 
-  /* Styles pour blocs de services (pas toucher au bloc d'accompagnement principal) */
-  .service-block {
-    max-width:1100px;
-    margin:0.9rem auto;
-    padding:0.9rem 1rem;
-    background:#fff;
-    border-left:none;
-    border-radius:18px;
-    box-shadow:0 12px 32px rgba(0,0,0,0.08);
-    box-sizing:border-box;
-  }
-  .service-block .development-content,
-  .service-block .participation-content,
-  .service-block .accompagnement-content,
-  .service-block .evaluation-content {
-    gap:1rem;
-    align-items:flex-start;
-    display:flex;
-    justify-content:space-between;
-  }
-  @media (max-width:900px){
-    .service-block,
-    .service-block .development-content,
-    .service-block .participation-content,
-    .service-block .accompagnement-content,
-    .service-block .evaluation-content {
-      flex-direction:column;
-      padding:0.75rem;
-      text-align:left;
-    }
-  }
-  /* espacement 1cm entre les photos et les textes dans les blocs de service */
-  .service-block .participation-image {
-    margin-right: 1cm;
-  }
-  /* Image à droite du texte */
-  .service-block .evaluation-image {
-    margin-left: 1cm;
-  }
-  .service-block .development-image {
-    margin-left: 1cm;
-  }
-  /* Image à gauche du texte (financement) */
-  .service-block .accompagnement-image {
-    margin-right: 1cm;
-    margin-left: 0;
-  }
-  /* Sur petits écrans, images empilées -> marge en bas */
-  @media (max-width:900px){
-    .service-block .participation-image,
-    .service-block .evaluation-image,
-    .service-block .development-image,
-    .service-block .accompagnement-image {
-      margin: 0 0 1rem 0;
-    }
-  }
-  /* Espacement après chaque FAQ item */
-  .faq-grid .faq-item { margin-bottom: 1cm; }
+        <!-- Tailwind CDN (utilisé par le HTML via classes utilitaires) -->
+        <script>
+            tailwind = window.tailwind || {};
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            'vert-profond': '#0b6b58',
+                            'bleu-canard': '#0e7490',
+                            'accent-lumineux': '#f59e0b',
+                            'gris-charbon': '#111827',
+                            'vert-foret': '#064e3b'
+                        }
+                    }
+                }
+            };
+        </script>
+        <script src="https://cdn.tailwindcss.com"></script>
 
-  /* Values cards rounding */
-  .values-grid{gap:1rem;}
-  .value-item{border-radius:18px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,0.08);border:1px solid rgba(5,59,59,0.12);background:rgba(255,255,255,0.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:1.1rem;}
-  .value-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(2,102,102,0.14);border:1px solid rgba(5,59,59,0.14);margin-bottom:.6rem;}
-  /* Logo InConcertta : centré, proportions logo (annule 8cm×8cm du .development-image img global) */
-  .home-service-columns .inconcertta-platform-section .development-content {
-    align-items: stretch;
-  }
-  .inconcertta-platform-section .development-image {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-  }
-  .inconcertta-platform-section .development-image img {
-    object-fit: contain;
-    width: min(100%, 280px);
-    height: auto;
-    max-width: 100%;
-    display: block;
-    margin: 0 auto;
-  }
-  .inconcertta-platform-section .development-image .inconcertta-logo-external {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    max-width: min(100%, 300px);
-    line-height: 0;
-    border-radius: 12px;
-  }
-  .inconcertta-platform-section .development-image .inconcertta-logo-external:focus-visible {
-    outline: 3px solid #BF7D40;
-    outline-offset: 3px;
-  }
-  </style>
-<style>
-/* Hero image behaviour */
-.hero .hero-full-image {
-  display: block;
-  width: 100vw;
-  height: auto;
-  max-width: none;
-  max-height: none;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  object-fit: contain;
-  object-position: top center;
-  position: relative;
-  z-index: 3000; /* AU-DESSUS de la navbar */
-  pointer-events: none;
-  transition: opacity .5s ease;
-}
-.hero .hero-full-image.hidden{
-  display:none !important; /* instant hide when hero section is out of view */
-}
-/* Faire passer le texte d'accompagnement au-dessus de l'image hero (bandeau seulement) */
-.accompagnement-section:not(.service-block) .accompagnement-text{
-  position:relative;
-  z-index:1200; /* supérieur à .hero-full-image (1100) */
-  background:transparent;
-}
-/* Mettre le fond du premier bloc (hero / top area) en gris clair */
-.top-logo, .hero {
-  background: #f6f6f6 !important;
-}
-/* forcer fond gris clair globalement */
-body { background: #f6f6f6 !important; }
-.hero-background::before {
-  /* supprimer toute image de fond et masquer le pseudo-élément */
-  background-image: none !important;
-  background-color: transparent !important;
-  opacity: 0 !important;
-  display: none !important;
-  pointer-events: none !important;
-}
-/* Responsive: on small screens ensure image scales and no background duplicates */
-@media (max-width: 900px) {
-  .hero {
-    min-height: auto; /* éviter un grand vide sous l'image sur mobile */
-  }
-  .hero .hero-full-image {
-    position: static !important;
-    width: 100% !important;
-    height: auto !important;
-    object-fit: contain !important;
-    object-position: top center !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    z-index: auto !important;
-    pointer-events: auto !important;
-    display: block !important;
-  }
-  /* Remove any accidental background-image on hero background */
-  .hero-background::before { background-image: none !important; }
-}
-
-/* Disable overlay behaviour on small screens */
-@media (max-width:900px){
-  .hero .hero-full-image{
-    position: static;
-    z-index: auto;
-    width:100%;
-    height:auto;
-    object-position:center;
-    pointer-events:auto;
-  }
-}
-
-/* --- Transition HERO -> contenu : supprimer les traits / séparateurs --- */
-.hero-scroll-indicator{display:none !important;}
-.hero-scroll-indicator .scroll-arrow{display:none !important;}
-.hero-scroll-indicator .scroll-arrow::before,
-.hero-scroll-indicator .scroll-arrow::after{display:none !important;content:none !important;}
-
-/* --- Rendre l'entrée dans la page plus moderne (premier bloc après le flyer) --- */
-.accompagnement-section{
-  padding-top: 2.25rem;
-  padding-bottom: 1.5rem;
-}
-
-/* On laisse la carte externe (.service-block) gérer fond / bordure comme les autres blocs.
-   Ici, on ne garde qu'un padding interne pour aligner le contenu. */
-.accompagnement-content{
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  padding: 1.35rem 1.35rem;
-}
-
-/* Titre plus "impact" + meilleure lisibilité (hors blocs service type financement) */
-.accompagnement-section:not(.service-block) .accompagnement-text{
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-}
-
-/* CTA plus moderne */
-.accompagnement-cta .rounded-cta{
-  background: rgba(0,102,102,0.10);
-  border-color: rgba(0,102,102,0.55);
-}
-.accompagnement-cta .rounded-cta:hover{
-  background: var(--primary-color);
-  border-color: var(--primary-color);
-}
-
-/* Mobile: garder une carte aérée */
-@media (max-width: 900px){
-  .accompagnement-content{padding: 1.05rem 1.05rem;}
-  .accompagnement-section:not(.service-block) .accompagnement-text{font-size: 22px;}
-}
-</style>
- 
- <!-- CSS global (chargement direct pour éviter tout souci d'affichage) -->
-<!-- Polices Google optimisées avec font-display: swap pour améliorer l'affichage -->
- <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
- <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"></noscript>
- 
- <!-- Font Awesome avec subset pour réduire la taille -->
- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
- <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
- 
- <!-- PWA Meta Tags -->
- <link rel="manifest" href="manifest.json">
- <meta name="theme-color" content="#003333">
- <!-- Carte accueil : clé Mapbox optionnelle (streets-v12). Vide = tuiles OpenStreetMap + Leaflet (sans clé). -->
- <meta name="mapbox-access-token" content="">
- <!-- Standard moderne multi-plateformes -->
- <meta name="mobile-web-app-capable" content="yes">
- <!-- Balises spécifiques Apple pour iOS (nécessaires pour Safari) -->
- <meta name="apple-mobile-web-app-capable" content="yes">
- <meta name="apple-mobile-web-app-status-bar-style" content="default">
- <meta name="apple-mobile-web-app-title" content="InCitta">
- 
- <!-- ========================= SEO Meta Tags ========================= -->
- <title>InCitta | Ingénierie territoriale &amp; concertation</title>
- <meta name="description" content="Cabinet d’études urbanisme : ingénierie territoriale, concertation citoyenne, évaluation et politiques publiques. Basé à Amiens, mobile partout en France.">
- <meta name="keywords" content="cabinet d'études urbanisme, ingénierie territoriale, concertation citoyenne, évaluation, politiques publiques, aménagement du territoire, AMO, AMU, programmation territoriale, participation citoyenne, InCitta">
- <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
- <link rel="canonical" href="https://incitta.eu/">
- 
- <!-- Open Graph / Facebook -->
- <meta property="og:type" content="website">
- <meta property="og:url" content="https://incitta.eu/">
- <meta property="og:title" content="InCitta | Ingénierie Territoriale &amp; Concertation">
- <meta property="og:description" content="Cabinet d'études : aménagement, concertation citoyenne, évaluation des politiques publiques. Amiens, Hauts-de-France, Île-de-France, Normandie, Grand Est.">
- <meta property="og:image" content="https://www.incitta.eu/assets/Logo/Logo%20InCitta.png">
- <meta property="og:image:width" content="1200">
- <meta property="og:image:height" content="630">
- <meta property="og:locale" content="fr_FR">
- <meta property="og:site_name" content="InCitta">
- 
- <!-- Twitter Card -->
- <meta name="twitter:card" content="summary_large_image">
- <meta name="twitter:url" content="https://incitta.eu/">
- <meta name="twitter:title" content="InCitta | Ingénierie territoriale &amp; concertation">
- <meta name="twitter:description" content="Cabinet d’études urbanisme : ingénierie territoriale, concertation citoyenne, évaluation et politiques publiques. Basé à Amiens, mobile partout en France.">
- <meta name="twitter:image" content="https://www.incitta.eu/assets/Logo/Logo%20InCitta.png">
- 
- <!-- Données structurées Schema.org — site + organisation -->
- <script type="application/ld+json">
- {
-   "@context": "https://schema.org",
-   "@graph": [
-     {
-      "@type": "WebSite",
-      "@id": "https://incitta.eu/#website",
-      "url": "https://incitta.eu/",
-       "name": "InCitta",
-      "description": "Cabinet d’études urbanisme : ingénierie territoriale, concertation citoyenne, évaluation et politiques publiques.",
-       "inLanguage": "fr-FR",
-      "publisher": { "@id": "https://incitta.eu/#organization" }
-     },
-     {
-      "@type": "ProfessionalService",
-      "@id": "https://incitta.eu/#organization",
-       "name": "InCitta",
-      "url": "https://incitta.eu/",
-       "logo": "https://www.incitta.eu/assets/Logo/Logo%20InCitta.png",
-       "image": "https://www.incitta.eu/assets/Logo/Logo%20InCitta.png",
-      "description": "Cabinet d’études urbanisme : aménagement du territoire, ingénierie territoriale, concertation citoyenne, évaluation et politiques publiques.",
-       "email": "contact@incitta.eu",
-       "address": {
-         "@type": "PostalAddress",
-         "streetAddress": "26 rue Jean-Baptiste TRANNOY",
-         "postalCode": "80000",
-         "addressLocality": "Amiens",
-         "addressCountry": "FR"
-       },
-       "areaServed": { "@type": "Country", "name": "France" }
-     }
-   ]
- }
- </script>
-<!-- Navigation styles handled by styles.css -->
+        <link rel="stylesheet" href="assets/styles/portfolio.css">
 </head>
-<body class="home">
-  <!-- Rideau théâtre : se soulève au chargement (voir styles.css + js/hooks/curtain-reveal.js) -->
-  <div class="curtain-reveal" id="curtain-reveal" aria-hidden="true" role="presentation">
-    <div class="curtain-reveal__panel">
-      <div class="curtain-reveal__brand">
-        <img src="assets/images/incitta-curtain-logo.png" alt="InCitta" width="1024" height="763" decoding="async" fetchpriority="high">
-      </div>
-    </div>
-  </div>
-  <noscript><style>#curtain-reveal{display:none!important}</style></noscript>
-  <!-- Header / Navigation (fixed, transparent) -->
-  <nav class="navbar" aria-label="Navigation principale">
-    <div class="nav-container">
-      <div class="nav-logo">
-        <a href="index.html" class="nav-brand" aria-label="InCitta">
-          <img src="assets/Logo/Logo InCitta.png" alt="InCitta" class="logo-img" width="2217" height="2088">
+<body class="text-gray-900 overflow-x-hidden">
+    <!-- Floating Navigation -->
+    <nav class="fixed top-8 right-8 z-50 flex flex-col gap-4">
+        <a href="#portfolio" id="nav-portfolio" class="nav-float-btn w-14 h-14 rounded-full border border-black bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110">
+            <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+            </svg>
         </a>
-      </div>
+        <a href="#contact" id="nav-contact" class="nav-float-btn w-14 h-14 rounded-full border border-black bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110">
+            <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+        </a>
+    </nav>
 
-      <ul class="nav-menu" role="list">
-        <li class="nav-item"><a href="index.html" class="nav-link active" aria-current="page">Accueil</a></li>
-        <li class="nav-item"><a href="a-propos.html" class="nav-link">A propos</a></li>
-        <li class="nav-item"><a href="synergies.html" class="nav-link">Synergies</a></li>
-        <li class="nav-item"><a href="inconcertta.html" class="nav-link">InConcertta</a></li>
-        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
-      </ul>
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center pt-4 pb-6 bg-[#f7f7f2] relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-[40rem] h-[40rem] bg-bleu-canard/5 rounded-full blur-3xl"></div>
 
-      <button class="hamburger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </button>
-    </div>
-  </nav>
-<!-- Flyer overlay: image fixe en plein écran au premier plan -->
-<!-- overlay removed: use existing hero image element instead -->
-<!-- header logo removed as requested -->
-<!-- Navigation (moved below hero on accueil) -->
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 relative z-10 w-full">
 
-<!-- Section Hero - En-tête -->
-<section class="hero">
-<div class="hero-background">
-  <!-- background loaded via CSS pseudo-élément for reliable opacity and performance -->
-  <div class="hero-overlay"></div>
-</div>
-<div class="hero-content">
-  <div class="hero-text">
-    <div class="hero-description">
-      <picture>
-        <source
-          type="image/webp"
-          srcset="assets/images/Flyer-2026%20recto-900.webp 900w, assets/images/Flyer-2026%20recto-1600.webp 1600w"
-          sizes="100vw"
-        >
-        <img
-          class="hero-full-image"
-          src="assets/images/Flyer-2026%20recto.png"
-          alt="Plaquette InCitta 2026 — aperçu visuel"
-          width="3579"
-          height="2552"
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-        >
-      </picture>
-    </div>
-  </div>
+            <div class="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 items-start">
 
-  <!-- logo removed from hero; background image kept -->
-</div>
-<div class="hero-scroll-indicator">
-<div class="scroll-arrow">
-<i class="fas fa-chevron-down"></i>
-</div>
-</div>
-</section>
+                <div>
+                    <p class="uppercase tracking-[0.35em] text-[27px] text-bleu-canard mb-6 font-semibold">
+                         Ronan Ottini
+                    </p>
 
-<section class="home-intro-below-hero" aria-labelledby="home-main-title">
-  <div class="home-intro-below-hero__inner">
-    <h1 id="home-main-title" class="home-intro-below-hero__title">Ingénierie territoriale &amp; concertation pour vos projets publics</h1>
-    <p class="home-intro-below-hero__lead">InCitta accompagne collectivités et porteurs de projets : programmation territoriale, participation citoyenne, outil numérique InConcertta, financements et indicateurs — pour décider et agir sereinement.</p>
-  </div>
-</section>
+                    <h1 class="text-[clamp(3.1rem,8.3vw,6.6rem)] leading-[0.92] tracking-[-0.07em] font-black text-[#0C2D24] mb-6">
+                        Stratégies territoriales,
+                        design &amp; développement.
+                    </h1>
 
-<!-- Section Accompagnement -->
+                    <p class="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-3xl mb-8 font-light">
+                        Situé à Amiens (Hauts-de-France) mais mobile à l’échelle nationale, j’accompagne des projets variés pouvant mêler de la stratégie territoriale, concertation, design et développement numérique.
+                    </p>
 
-<section class="accompagnement-section" aria-label="Accompagnement">
-  <div class="accompagnement-content">
-    <div class="accompagnement-text">
-      Vos projets méritent la même exigence qu’un grand service : précision, discrétion et sens du détail.
-      <div class="accompagnement-cta">
-        <br>
-        <a href="assets/images/Flyer-2026_RV.pdf" class="rounded-cta" aria-label="Consulter la plaquette InCitta 2026 (PDF)" target="_blank" rel="noopener">Consulter la plaquette</a>
-      </div>
-    </div>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#expertise" class="bg-[#0C2D24] text-white px-8 py-4 rounded-full text-sm uppercase tracking-wider font-semibold hover:bg-[#16483b] transition-all duration-300 shadow-lg shadow-black/10">
+                            Découvrir mon profil
+                        </a>
+                    </div>
+                </div>
 
-    <div class="accompagnement-image accompagnement-image--right" data-motfleche-distortion aria-hidden="true">
-      <img src="assets/images/motfleche.png" alt="Mot fléché (illustration)" width="5147" height="4068" loading="lazy" decoding="async" aria-hidden="true">
-    </div>
-  </div>
-</section>
+                <div class="space-y-6 border-l border-black/10 pl-10">
 
-<!-- Section Développement territorial -->
-<section class="development-section service-block service-block--territoire" aria-label="Développement territorial">
-  <div class="development-content">
-    <div class="development-text">
-      <h3 class="development-title home-chapter-title home-chapter-title--bar-left home-chapter-title--single-line">Projets de territoire : cadrer l’avenir avec méthode</h3>
-      <p class="development-paragraph">Elaboration de projets de territoire, de démarches de contractualisation,  des stratégies de planification à différentes échelles (quartier, intercommunalité, bassin de vie, etc.) en intégrant les problématiques actuelles du développement durable pour permettre à nos territoires de s'adapter aux défis de demain.</p>
-      <div style="height:1.5rem;"></div>
-      <div class="development-cta">
-        <a href="programmation-territoriale.html" class="rounded-cta" aria-label="En savoir plus sur la programmation territoriale">En savoir plus</a>
-      </div>
-    </div>
+                    <div>
+                        <p class="uppercase tracking-[0.25em] text-xs text-gray-400 mb-3">
+                            Mon approche
+                        </p>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            Après dix ans d'expérience au coeur de l'ingénierie publique, j'ai développé une pratique transversale liant l'analyse territoriale, le design graphique et le développement web.
+                        </p>
+                    </div>
 
-    <div class="development-image" aria-hidden="true">
-      <img src="assets/images/plan_.png" alt="Plan et documents de projet (illustration)" width="10243" height="8333" loading="lazy" decoding="async">
-    </div>
-  </div>
-</section>
- 
- 
-<!-- Deux conteneurs (cartes service) côte à côte : concertation | InConcertta -->
-<div class="home-service-columns">
-  <section class="participation-section service-block home-service-columns__card" aria-label="Concertation et participation">
-    <div class="participation-content">
-      <div class="participation-text">
-        <h3 class="participation-title home-chapter-title home-chapter-title--bar-left">Concertation — donner la parole aux habitants pour co-construire leur territoire</h3>
-        <p class="development-paragraph">Conception et animation d’outils variés et d’ateliers citoyens, favorisant l’association et le dialogue entre les habitants et les acteurs du territoire, pour une meilleure appropriation des projets.</p>
-      </div>
-      <div class="participation-cta">
-        <a href="demarche-participative.html" class="rounded-cta" aria-label="Découvrir la démarche participative">Découvrir la démarche</a>
-      </div>
-      <div class="participation-image" aria-hidden="true">
-        <img src="assets/images/concertation_pla,.jpg" alt="Concertation citoyenne : atelier et échanges (illustration)" width="2304" height="1792" loading="lazy" decoding="async">
-      </div>
-    </div>
-  </section>
+                    <div>
+                        <p class="uppercase tracking-[0.25em] text-xs text-gray-400 mb-3">
+                            Mes domaines
+                        </p>
 
-  <section class="development-section service-block inconcertta-platform-section home-service-columns__card" aria-label="InConcertta">
-    <div class="development-content">
-      <div class="development-text">
-        <h3 class="development-title home-chapter-title home-chapter-title--bar-right">InConcertta — le salon numérique de votre concertation</h3>
-        <p class="development-paragraph">Application web pour accompagner la concertation territoriale : cartes interactives, enquêtes et sondages, échanges, idées et analyses — au service de vos projets et du dialogue entre les habitants et les acteurs du territoire. La plateforme est <strong>modulable</strong> (accès du <strong>large public</strong> au dispositif <strong>restreint ou sur invitation</strong>, outils activés, participation ouverte ou encadrée) et peut être adaptée à des usages de <strong>démocratie participative</strong>, dont les <strong>budgets participatifs</strong> et d’autres dispositifs de consultation et de co-construction.</p>
-        <div style="height:1.5rem;"></div>
-        <div class="development-cta">
-          <a href="inconcertta.html" class="rounded-cta" aria-label="Entrer dans l’expérience InConcertta">Entrer dans l’expérience</a>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 rounded-full border border-black/10 bg-white text-sm">Ingénierie territoriale</span>
+                            <span class="px-4 py-2 rounded-full border border-black/10 bg-white text-sm">Concertation citoyenne</span>
+                            <span class="px-4 py-2 rounded-full border border-black/10 bg-white text-sm">UX / UI</span>
+                            <span class="px-4 py-2 rounded-full border border-black/10 bg-white text-sm">Développement Fullstack</span>
+                            <span class="px-4 py-2 rounded-full border border-black/10 bg-white text-sm">Évaluation</span>
+                            <span class="px-4 py-2 rounded-full border border-black/10 bg-white text-sm">Design éditorial</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
-      </div>
-      <div class="development-image">
-        <a href="https://presentation.inconcertta.fr/" target="_blank" rel="noopener noreferrer" class="inconcertta-logo-external" aria-label="Présentation InConcertta — presentation.inconcertta.fr (nouvel onglet)">
-          <img src="assets/images/logos/Logo InConcertta.png" alt="Logo InConcertta" width="2217" height="2088" loading="lazy" decoding="async">
-        </a>
-      </div>
+    </section>
+
+    <!-- Expertise Section - Triptyque -->
+    <section id="expertise" class="min-h-screen pt-2 pb-3 bg-white relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-blue-50/30 to-transparent pointer-events-none"></div>
+        <div class="max-w-[92rem] mx-auto px-6 sm:px-8 lg:px-10 relative z-10 w-full">
+            <div class="text-center mb-10 fade-in">
+                <h2 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
+                    Une expertise transversale
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Formé en géographie, aménagement et sciences politiques, j’ai développé une approche globale des projets territoriaux mêlant stratégie publique, démocratie participative, communication visuelle et outils numériques.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-5 items-stretch">
+                <!-- Bloc 1: Ingénierie -->
+                <div class="hover-card glass-card rounded-2xl p-6 fade-in shadow-sm h-full flex flex-col">
+                    <div class="w-[4.3rem] h-[4.3rem] mx-auto bg-gradient-to-br from-vert-profond/15 to-vert-profond/5 rounded-xl flex items-center justify-center mb-1">
+                        <svg class="w-7 h-7 text-vert-profond" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">
+                        Aménagement &amp; développement territorial
+                    </h3>
+                    <p class="text-gray-600 mb-2 leading-snug">
+                        Diagnostics territoriaux, programmation urbaine, revitalisation rurale et stratégies de développement local, assistance à maîtrise d’ouvrage (AMO) et accompagnement des politiques territoriales.
+                    </p>
+                    <p class="text-sm text-gray-500 leading-snug">
+                        Urbanisme · Revitalisation · Études de programmation · AMO · Stratégie territoriale
+                    </p>
+                </div>
+                
+                <!-- Bloc 2: Action Publique -->
+                <div class="hover-card glass-card rounded-2xl p-6 fade-in shadow-sm h-full flex flex-col">
+                    <div class="w-[4.3rem] h-[4.3rem] mx-auto bg-gradient-to-br from-bleu-canard/15 to-bleu-canard/5 rounded-xl flex items-center justify-center mb-1">
+                        <svg class="w-7 h-7 text-bleu-canard" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">
+                        Action publique
+                    </h3>
+                    <p class="text-gray-600 mb-2 leading-snug">
+                        Analyse et évaluation de politiques publiques, ingénierie financière et accompagnement des dossiers de subvention (Europe, État, Région).
+                    </p>
+                    <p class="text-sm text-gray-500 leading-snug">
+                        Évaluation · Financements publics · Ingénierie territoriale · Montage de dossiers
+                    </p>
+                </div>
+                
+                <!-- Bloc 3: Démocratie Participative & Design Web -->
+                <div class="hover-card glass-card rounded-2xl p-6 fade-in shadow-sm h-full flex flex-col">
+                    <div class="w-[4.3rem] h-[4.3rem] mx-auto bg-gradient-to-br from-accent-lumineux/15 to-accent-lumineux/5 rounded-xl flex items-center justify-center mb-1">
+                        <svg class="w-7 h-7 text-accent-lumineux" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m10-2.13a4 4 0 10-8 0 4 4 0 008 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">
+                        Démocratie participative
+                    </h3>
+                    <p class="text-gray-600 mb-2 leading-snug">
+                        Conception et animation de dispositifs de concertation citoyenne, assistance à maîtrise d’usage (AMU) et médiation institutionnelle.
+                    </p>
+                    <p class="text-sm text-gray-500 leading-snug">
+                        Concertation · Intelligence collective · Médiation · AMU
+                    </p>
+                </div>
+
+                <!-- Bloc 4: Design & Développement Web -->
+                <div class="hover-card glass-card rounded-2xl p-6 fade-in shadow-sm h-full flex flex-col">
+                    <div class="w-[4.3rem] h-[4.3rem] mx-auto bg-gradient-to-br from-bleu-canard/15 to-bleu-canard/5 rounded-xl flex items-center justify-center mb-1">
+                        <svg class="w-7 h-7 text-bleu-canard" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">
+                        Design &amp; développement web
+                    </h3>
+                    <p class="text-gray-600 mb-2 leading-snug">
+                        Identités visuelles, design d’interfaces (UI/UX) et développement d’applications web et sites fullstack sur-mesure, orientés expérience utilisateur et performance.
+                    </p>
+                    <p class="text-sm text-gray-500 leading-snug">
+                        Développement fullstack · UI/UX design · Identité visuelle · Applications web
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- (Section services détaillés supprimée pour sobriété) -->
+    <section id="parcours" class="min-h-screen pt-2 pb-12 bg-[#f5f7f6] text-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <div class="fade-in">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-8 text-[#0C2D24] tracking-tight leading-tight">
+                        Un parcours entre institutions publiques, innovation et création numérique
+                    </h2>
+                    <p class="text-gray-600 text-lg leading-relaxed max-w-2xl mb-6">
+                        Mon parcours s’est construit à la croisée de plusieurs univers : collectivités territoriales, aménagement urbain, participation citoyenne, communication visuelle et développement numérique.
+                    </p>
+                    <p class="text-gray-600 text-lg leading-relaxed max-w-2xl mb-6">
+                        Après plusieurs années au sein de structures publiques, j’ai progressivement développé une approche plus transversale mêlant stratégie, design et technologie afin de concevoir des outils et expériences adaptés aux nouveaux usages des territoires.
+                    </p>
+                    <button id="open-cv-modal-hero" class="inline-flex items-center bg-[#0C2D24] text-white px-7 py-3.5 rounded-full hover:bg-[#16483b] transition-all duration-300 font-semibold cursor-pointer shadow-lg shadow-black/10">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        Voir le CV
+                    </button>
+                </div>
+                
+                <div class="fade-in pt-10">
+                    <div class="space-y-6">
+                        <div class="border-l-4 border-bleu-canard pl-6">
+                            <h3 class="text-xl font-semibold mb-2 text-gray-900">Métropole Grand Nancy</h3>
+                            <p class="text-gray-500">Concertation territoriale & démocratie participative</p>
+                        </div>
+
+                        <div class="border-l-4 border-bleu-canard pl-6">
+                            <h3 class="text-xl font-semibold mb-2 text-gray-900">Agglo Saint-Quentin</h3>
+                            <p class="text-gray-500">Mobilités urbaines & ingénierie territoriale</p>
+                        </div>
+
+                        <div class="border-l-4 border-bleu-canard pl-6">
+                            <h3 class="text-xl font-semibold mb-2 text-gray-900">Région Hauts-de-France</h3>
+                            <p class="text-gray-500">Politiques publiques régionales · Cohésion sociale · Participation citoyenne</p>
+                        </div>
+
+                        <div class="border-l-4 border-bleu-canard pl-6">
+                            <h3 class="text-xl font-semibold mb-2 text-gray-900">InCitta</h3>
+                            <p class="text-gray-500">Cabinet d'ingénierie territoriale, d'évaluation & solutions numériques</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section 
+        id="portfolio" 
+        data-lenis-prevent
+        class="min-h-screen pt-8 pb-24 bg-gradient-to-b from-white to-gray-50/50"
+    >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+            <div class="text-center mb-12 fade-in scroll-mt-24">
+                <h2 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
+                    Réalisations
+                </h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Vous trouverez ici une sélection de projets que j'ai pu réaliser.
+                </p>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-16 fade-in">
+                <button class="filter-btn active px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium transition-colors" data-filter="all">
+                    Tous
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium transition-colors" data-filter="urbanisme">
+                    Urbanisme &amp; Stratégie
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium transition-colors" data-filter="design">
+                    Design &amp; Communication
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium transition-colors" data-filter="web">
+                    Web &amp; Développement
+                </button>
+            </div>
+            
+            <!-- Portfolio Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- InConcertta -->
+                <a href="https://presentation.inconcertta.fr/" target="_blank" class="portfolio-item hover-card glass-card rounded-2xl overflow-hidden fade-in shadow-xl shadow-black/5 no-underline" data-category="web">
+                    <div class="h-48 bg-gradient-to-br from-vert-profond to-bleu-canard flex items-center justify-center">
+                        <img src="assets/Realisations/Logo/Logo InConcertta.png" alt="Logo InConcertta" class="w-32 h-32 object-contain">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-bleu-canard uppercase tracking-wider">Développement &amp; Communication</span>
+                        <h3 class="text-xl font-bold text-vert-profond mt-2 mb-3">InConcertta</h3>
+                        <p class="text-gray-600 mb-4">
+                            Conception d'une plateforme numérique de concertation citoyenne pensée pour moderniser les démarches participatives des collectivités. Travail sur l'UX, l'architecture applicative, la sécurité et l'expérience utilisateur.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full">Fullstack</span>
+                            <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full">UX Design</span>
+                            <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full">RGPD</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Applications sur-mesure -->
+                <div class="portfolio-item hover-card glass-card rounded-2xl overflow-hidden fade-in shadow-xl shadow-black/5" data-category="web">
+                    <div class="h-48 bg-gradient-to-br from-bleu-canard to-vert-profond flex items-center justify-center gap-6">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm0-6C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"></path>
+                        </svg>
+                        <!-- Petit logo supplémentaire représentant l'outil -->
+                        <svg class="w-12 h-12 text-white opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="3" stroke-width="1.5"></circle>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-bleu-canard uppercase tracking-wider">Développement &amp; UX</span>
+                        <h3 class="text-xl font-bold text-vert-profond mt-2 mb-3">Applications sur-mesure</h3>
+                        <p class="text-gray-600 mb-4">
+                            Développement d’interfaces et outils web modernes : systèmes collaboratifs, dashboards, plateformes interactives et expériences temps réel adaptées aux usages contemporains.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full">React</span>
+                            <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full">Supabase</span>
+                            <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full">UX Design</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- InCitta -->
+                <a href="https://incitta.eu/" target="_blank" class="portfolio-item hover-card glass-card rounded-2xl overflow-hidden fade-in shadow-xl shadow-black/5 no-underline" data-category="urbanisme">
+                    <div class="h-48 bg-gradient-to-br from-gris-charbon to-bleu-canard flex items-center justify-center">
+                        <img src="assets/Realisations/Logo/Logo InCitta.png" alt="Logo InCitta" class="w-32 h-32 object-contain">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-bleu-canard uppercase tracking-wider">Urbanisme &amp; Cabinet</span>
+                        <h3 class="text-xl font-bold text-vert-profond mt-2 mb-3">InCitta</h3>
+                        <p class="text-gray-600 mb-4">
+                            Création et développement de l’identité d’InCitta : cabinet mêlant ingénierie territoriale, stratégie publique et innovation numérique.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full">Branding</span>
+                            <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full">Stratégie</span>
+                            <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full">B2B</span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Design Institutionnel -->
+                <div class="portfolio-item hover-card glass-card rounded-2xl overflow-hidden fade-in shadow-xl shadow-black/5" data-category="design">
+                    <div class="h-48 bg-gradient-to-br from-purple-600 to-purple-800 flex items-center justify-center gap-6">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <!-- Petit logo supplémentaire représentant le projet -->
+                        <svg class="w-12 h-12 text-white opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke-width="1.5"></rect>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M7 12h10M7 16h6M7 8h10"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-bleu-canard uppercase tracking-wider">Design &amp; Communication</span>
+                        <h3 class="text-xl font-bold text-vert-profond mt-2 mb-3">Design Institutionnel</h3>
+                        <p class="text-gray-600 mb-4">
+                            Réalisation de plaquettes, rapports d'activité, flyers et supports de communication pour des structures publiques. Maîtrise Adobe CC et sémiologie de l'image.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full">PAO</span>
+                            <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full">Adobe</span>
+                            <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full">Print</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Communication Digitale -->
+                <div class="portfolio-item hover-card glass-card rounded-2xl overflow-hidden fade-in shadow-xl shadow-black/5" data-category="design">
+                    <div class="h-48 bg-gradient-to-br from-orange-500 to-rose-600 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-bleu-canard uppercase tracking-wider">Communication Digital</span>
+                        <h3 class="text-xl font-bold text-vert-profond mt-2 mb-3">Supports Communication</h3>
+                        <p class="text-gray-600 mb-4">
+                            Création de visuels pour les réseaux sociaux, infographie, cartes conceptuelles, posters et supports multimédias adaptés à vos stratégies de diffusion.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full">Visuels</span>
+                            <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full">Infographie</span>
+                            <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full">Digital</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" data-lenis-prevent class="min-h-screen py-16 bg-gradient-to-b from-gray-50/50 to-white flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 fade-in">
+                <h2 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
+                    Échanger autour d’un projet
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                    Conseil, stratégie territoriale, identité visuelle, développement d’outils numériques ou collaboration créative : je reste ouvert aux échanges et nouveaux projets.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <a href="mailto:contact@incitta.eu" class="hover-card glass-card rounded-xl p-8 text-center fade-in shadow-sm hover:shadow-md transition-all duration-300">
+                    <div class="w-14 h-14 bg-gradient-to-br from-bleu-canard/15 to-bleu-canard/5 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-7 h-7 text-bleu-canard" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Email</h3>
+                    <p class="text-gray-600 text-sm">contact@incitta.eu</p>
+                </a>
+                
+                <a href="https://www.linkedin.com/in/ronanottini/" target="_blank" class="hover-card glass-card rounded-xl p-8 text-center fade-in shadow-sm hover:shadow-md transition-all duration-300">
+                    <div class="w-14 h-14 bg-gradient-to-br from-bleu-canard/15 to-bleu-canard/5 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-7 h-7 text-bleu-canard" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">LinkedIn</h3>
+                    <p class="text-gray-600 text-sm">Ronan Ottini</p>
+                </a>
+                
+                <button id="openContactModal" type="button" class="hover-card glass-card rounded-xl p-8 text-center fade-in shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer">
+                    <div class="w-14 h-14 bg-gradient-to-br from-bleu-canard/15 to-bleu-canard/5 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-7 h-7 text-bleu-canard" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Contactez-moi </h3>
+                    <p class="text-gray-600 text-sm">Via le formulaire</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PDF Viewer Modal -->
+    <div id="pdf-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+        <div class="relative w-full h-full flex flex-col overflow-hidden">
+            <!-- Close Button -->
+            <button id="close-pdf-modal" class="absolute top-4 right-4 z-50 w-11 h-11 rounded-full bg-white/90 backdrop-blur-sm shadow-lg flex items-center justify-center hover:bg-white transition-colors">
+                <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <!-- A4 PDF Display -->
+            <div class="flex-1 overflow-auto bg-transparent flex items-start justify-center p-3 sm:p-6 md:p-10" style="background: transparent !important;">
+                <iframe
+                    id="pdf-frame"
+                    class="pdf-a4-frame"
+                    src=""
+                    loading="lazy"
+                ></iframe>
+            </div>
+        </div>
     </div>
-  </section>
+
+    <!-- Contact Modal (InCitta) -->
+    <div id="contactModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 overflow-hidden">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm sm:max-w-lg md:max-w-2xl flex flex-col max-h-[90vh] overflow-hidden">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-vert-profond to-bleu-canard p-4 sm:p-5 flex justify-between items-center flex-shrink-0">
+                <h2 class="text-lg sm:text-xl font-bold text-black">Envoyez à un message à Ronan</h2>
+                <button id="closeContactModal" type="button" class="text-white hover:bg-white/20 rounded-full p-1.5 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Form (scrollable) -->
+            <div class="p-4 sm:p-5 md:p-6 overflow-y-auto flex-1">
+                <form id="contactFormIncitta" name="contact-incitta" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" class="space-y-3 sm:space-y-4">
+                    <!-- Honeypot field -->
+                    <div style="display: none;">
+                        <label>Ne remplissez pas ce champ : <input name="bot-field"></label>
+                    </div>
+                    <input type="hidden" name="form-name" value="contact-incitta">
+
+                    <!-- Name Row -->
+                    <div class="grid grid-cols-2 gap-2 sm:gap-3">
+                        <div>
+                            <label for="firstName" class="block text-xs sm:text-sm font-semibold text-gray-900 mb-1">Prénom *</label>
+                            <input type="text" id="firstName" name="firstName" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-vert-profond focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="lastName" class="block text-xs sm:text-sm font-semibold text-gray-900 mb-1">Nom *</label>
+                            <input type="text" id="lastName" name="lastName" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-vert-profond focus:border-transparent">
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="emailForm" class="block text-xs sm:text-sm font-semibold text-gray-900 mb-1">Email *</label>
+                        <input type="email" id="emailForm" name="email" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-vert-profond focus:border-transparent">
+                    </div>
+
+                    <!-- Message -->
+                    <div>
+                        <label for="messageForm" class="block text-xs sm:text-sm font-semibold text-gray-900 mb-1">Message *</label>
+                        <textarea id="messageForm" name="message" rows="5" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-vert-profond focus:border-transparent resize-none md:min-h-[180px]" placeholder="Précisez votre demande et votre organisme..." required></textarea>
+                    </div>
+
+                    <!-- Messages -->
+                    <div id="formSuccess" class="hidden p-2 sm:p-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-xs sm:text-sm flex items-center gap-2">
+                        <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Message envoyé !</span>
+                    </div>
+
+                    <div id="formError" class="hidden p-2 sm:p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-xs sm:text-sm flex items-center gap-2">
+                        <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Contacter contact@incitta.eu</span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="flex justify-center w-full mt-6 sm:mt-8">
+                        <button type="submit" class="w-full sm:w-auto bg-[#0C2D24] text-white px-8 py-4 rounded-full text-sm uppercase tracking-wider font-semibold hover:bg-[#16483b] transition-all duration-300 shadow-lg shadow-black/10">
+                            Envoyer le message
+                        </button>
 </div>
-
-  <!-- Accompagnement dans la recherche de financement (homepage) — image à gauche, texte à droite -->
-  <section class="accompagnement-section service-block service-block--financement" aria-label="Accompagnement recherche financement" style="margin-top:1.5rem;">
-    <div class="accompagnement-content">
-      <div class="accompagnement-image" aria-hidden="true">
-        <img src="assets/images/rouage.png" alt="Rouage partenaires" width="4268" height="4267" loading="lazy" decoding="async" style="width:8cm;height:8cm;object-fit:cover;border-radius:16px;">
-      </div>
-      <div class="accompagnement-text service-block__body-text">
-        <h3 class="home-chapter-title home-chapter-title--bar-right home-chapter-title--financement-title">Ingénierie financière : sécurisez le financement de vos projets</h3>
-        <p class="development-paragraph">De l'identification des aides à l'optimisation des ressources mobilisables, nous vous accompagnons dans l'articulation des fonds publics. Maximisez votre capacité d'investissement pour concrétiser vos initiatives locales.</p>
-      </div>
+                </form>
+            </div>
+        </div>
     </div>
-  </section>
 
-  <!-- Évaluation au service de la transformation des politiques publiques (homepage) — texte à gauche, image à droite -->
-  <section class="evaluation-section service-block" aria-label="Évaluation des politiques publiques" style="margin-top:1.5rem;">
-    <div class="evaluation-content" style="display:flex;gap:1.25rem;align-items:flex-start;max-width:1200px;margin:0 auto;padding:0 20px;">
-      <div class="evaluation-text" style="flex:1;">
-        <h3 class="development-title home-chapter-title home-chapter-title--bar-left home-chapter-title--single-line">Évaluer pour transformer l’action publique</h3>
-        <p class="development-paragraph">En concevant des référentiels d’évaluation, en élaborant des indicateurs adaptés et en réalisant des analyses de données, des bilans qualitatifs et quantitatifs et de la prospective permettant d'accompagner la prise de décision.</p>
-      </div>
-      <div class="evaluation-image" aria-hidden="true" style="flex:0 0 auto;">
-        <img src="assets/images/audit.png" alt="Audit et évaluation" width="612" height="468" loading="lazy" decoding="async" style="width:8cm;height:8cm;object-fit:cover;border-radius:16px;">
-      </div>
-    </div>
-  </section>
+    <!-- Simple Footer -->
+    <footer class="border-t border-gray-200 bg-white">
+        <div class="max-w-5xl mx-auto px-6 py-12 text-sm text-gray-600 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div><span class="font-semibold text-gray-900">© 2026 • Portfolio de Ronan Ottini</span>                  <a href="mentions-legales.html" class="text-gray-400 hover:text-vert-profond transition-colors duration-300 text-xs">  • Mentions légales</a> </div>
+            <div class="flex gap-8 text-sm items-center">
+                <a href="mailto:contact@incitta.eu" class="hover:text-vert-profond transition-colors duration-300">Email</a>
+                <a href="https://www.linkedin.com/in/ronanottini/" target="_blank" class="hover:text-vert-profond transition-colors duration-300">LinkedIn</a>
 
-<!-- Zone d’intervention (SEO + clarté commerciale) -->
-<section class="support-block seo-only" aria-labelledby="zone-intervention-title">
-  <h2 id="zone-intervention-title">Zone d’intervention</h2>
-  <p>InCitta intervient selon vos besoins sur&nbsp;:</p>
-  <ul style="margin:0.65rem 0 0;padding-left:1.15rem;line-height:1.65;">
-    <li><strong>Hauts-de-France</strong></li>
-    <li><strong>Île-de-France</strong></li>
-    <li><strong>Normandie</strong></li>
-    <li><strong>Grand Est</strong></li>
-  </ul>
-</section>
+            </div>
+        </div>
+    </footer>
 
-<!-- Carte territoire — désactivée. Réactiver : retirer hidden et aria-hidden sur la section. -->
-<section id="city-explore" class="city-explore" aria-labelledby="city-explore-title" hidden aria-hidden="true">
-  <div class="container city-explore__inner">
-    <h2 id="city-explore-title" class="city-explore__title">Où nous accompagnons le territoire</h2>
-    <p class="city-explore__intro">Explorez l’âme de la cité — une invitation à parcourir, sur la carte et en liste, les empreintes de nos missions.</p>
-    <div class="city-explore__grid">
-      <div
-        id="city-explore-map"
-        class="city-explore__map"
-        role="region"
-        aria-label="Carte des lieux d’intervention"
-      ></div>
-      <div class="city-explore__sidebar">
-      <h3 class="city-explore__list-heading" id="city-explore-curations-heading">Curations thématiques</h3>
-      <ul class="city-explore__list" role="list" aria-labelledby="city-explore-curations-heading">
-        <li>
-          <button
-            type="button"
-            class="city-explore-card"
-            data-place-id="amiens-siege"
-            data-lat="49.8941"
-            data-lng="2.2958"
-            data-title="Amiens — siège &amp; pilotage"
-            data-meta="26 rue Jean-Baptiste Trannoy · 80000 Amiens"
-            data-body="Point central pour cadrer vos projets et vos démarches participatives.|Accompagnement méthodologique, restitution et outils numériques (dont InConcertta selon vos besoins)."
-          >
-            <span class="city-explore-card__kicker">Repère principal</span>
-            <span class="city-explore-card__name">Amiens — siège</span>
-            <span class="city-explore-card__hint">Découvrir la fiche</span>
-          </button>
-        </li>
-        <li>
-          <button
-            type="button"
-            class="city-explore-card"
-            data-place-id="saint-leu"
-            data-lat="49.9024"
-            data-lng="2.3012"
-            data-title="Saint-Leu — fabrique de projet"
-            data-meta="Quartier patrimonial · ateliers &amp; concertation"
-            data-body="Idéal pour animer la concertation sur la revitalisation urbaine et le dialogue avec les habitants.|Supports cartographiques et scénarios localisés pour rendre lisibles les enjeux."
-          >
-            <span class="city-explore-card__kicker">Quartier</span>
-            <span class="city-explore-card__name">Saint-Leu</span>
-            <span class="city-explore-card__hint">Découvrir la fiche</span>
-          </button>
-        </li>
-        <li>
-          <button
-            type="button"
-            class="city-explore-card"
-            data-place-id="hortillonnages"
-            data-lat="49.9108"
-            data-lng="2.3135"
-            data-title="Les Hortillonnages — paysage &amp; usages"
-            data-meta="Trame verte · transition écologique"
-            data-body="Projets mêlant paysage, mobilités douces et adaptation : cartographie des usages et des milieux.|Évaluation et indicateurs pour suivre les effets des aménagements."
-          >
-            <span class="city-explore-card__kicker">Paysage</span>
-            <span class="city-explore-card__name">Hortillonnages</span>
-            <span class="city-explore-card__hint">Découvrir la fiche</span>
-          </button>
-        </li>
-        <li>
-          <button
-            type="button"
-            class="city-explore-card"
-            data-place-id="peripherie"
-            data-lat="49.8712"
-            data-lng="2.2684"
-            data-title="Agglomération — échelle intercommunale"
-            data-meta="PLUi · SCOT · programmes pluriannuels"
-            data-body="Accompagnement à l’échelle de l’agglomération : programmation, contractualisation et évaluation des politiques publiques.|Mise en cohérence des dispositifs européens, nationaux et régionaux."
-          >
-            <span class="city-explore-card__kicker">Échelle large</span>
-            <span class="city-explore-card__name">Périphérie &amp; EPCI</span>
-            <span class="city-explore-card__hint">Découvrir la fiche</span>
-          </button>
-        </li>
-      </ul>
-      </div>
-    </div>
-  </div>
-  <div class="city-explore-backdrop" id="city-explore-backdrop" hidden aria-hidden="true"></div>
-  <aside
-    class="city-explore-panel"
-    id="city-explore-panel"
-    hidden
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="city-explore-panel-title"
-    aria-hidden="true"
-  >
-    <div class="city-explore-panel__header">
-      <h3 id="city-explore-panel-title" class="city-explore-panel__title"></h3>
-      <button type="button" class="city-explore-panel__close" aria-label="Fermer le panneau">
-        <span aria-hidden="true">&times;</span>
-      </button>
-    </div>
-    <p id="city-explore-panel-meta" class="city-explore-panel__meta" hidden></p>
-    <div id="city-explore-panel-body" class="city-explore-panel__body"></div>
-  </aside>
-</section>
+    <!-- JavaScript pour les interactions -->
+    <script type="module">
+        import { initGoatCounter } from './js/goatcounter.js';
+        import { initLenisScroll } from './hooks/lenis-scroll.js';
 
-<!-- Section FAQ (moved from Contact) -->
-<section class="faq-section">
-  <div class="container">
-    <div class="values-grid">
-  <div class="value-item">
-    <div class="value-icon"><i class="fas fa-project-diagram" aria-hidden="true"></i></div>
-    <h3>La co-construction, au fil du dialogue</h3>
-    <p>Une approche participative où chaque voix compte, pour une appropriation durable par les habitants et les acteurs du lieu.</p>
-  </div>
-  <div class="value-item">
-    <div class="value-icon"><i class="fas fa-map" aria-hidden="true"></i></div>
-    <h3>Des supports à la hauteur de vos enjeux</h3>
-    <p>Cartes et documents pensés comme des objets de lecture : clairs, soignés, dignes du sujet.</p>
-  </div>
-  <div class="value-item">
-    <div class="value-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
-    <h3>Évaluation et regard prospectif</h3>
-    <p>Indicateurs et bilans pour éclairer la décision et ouvrir la suite du récit public.</p>
-  </div>
-  <div class="value-item">
-    <div class="value-icon"><i class="fas fa-hands-helping" aria-hidden="true"></i></div>
-    <h3>À vos côtés, du cadrage au terrain</h3>
-    <p>AMO / AMU : nous restons présents de la feuille de route jusqu’aux gestes concrets sur le terrain.</p>
-  </div>
-    </div>
-  </div>
-</section>
-<div style="height:1cm;"></div>
+        document.addEventListener('DOMContentLoaded', function() {
+        // Initialize GoatCounter
+        initGoatCounter();
+        
+        // Initialize Lenis scroll
+        initLenisScroll();
+        
+        // Mobile menu toggle (safe guard)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
 
-<footer class="footer footer--site">
-  <div class="container">
-    <div class="footer-site-inner">
-      <img src="assets/Logo/LogoPied.png" alt="InCitta" class="footer-logo" width="1297" height="1193" loading="lazy" decoding="async">
-      <p class="footer-site-copy">&copy; 2026 InCitta. Tous droits réservés. | <a href="mentions-legales.html">Mentions légales</a></p>
-    </div>
-  </div>
-</footer>
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('open');
+            });
 
- <script type="module" src="js/main.js"></script>
-<script>
-// Fondu progressif de l'image hero quand moins de 50% visible
-document.addEventListener('DOMContentLoaded', function () {
-  const img = document.querySelector('.hero .hero-full-image');
-  if (!img || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver((entries) => {
-    const e = entries[0];
-    const ratio = e.intersectionRatio;
-    if (ratio < 0.5) {
-      img.classList.add('half-faded');
-    } else {
-      img.classList.remove('half-faded');
-    }
-  }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
-  io.observe(img);
-});
-</script>
+            // Close mobile menu when clicking a link
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('open');
+                });
+            });
+        }
+        
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Portfolio filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.dataset.filter;
+                
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+        
+        // Smooth scroll handled by Lenis
+
+        // Contact Modal Management (InCitta)
+        const contactModal = document.getElementById('contactModal');
+        const openContactModalBtn = document.getElementById('openContactModal');
+        const closeContactModalBtn = document.getElementById('closeContactModal');
+        const contactForm = document.getElementById('contactFormIncitta');
+        const formSuccess = document.getElementById('formSuccess');
+        const formError = document.getElementById('formError');
+
+        // Open modal
+        openContactModalBtn.addEventListener('click', () => {
+            contactModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Close modal
+        const closeModal = () => {
+            contactModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        };
+
+        closeContactModalBtn.addEventListener('click', closeModal);
+
+        // Close modal when clicking outside
+        contactModal.addEventListener('click', (e) => {
+            if (e.target === contactModal) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !contactModal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Form submission (using Netlify Forms)
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Clear previous messages
+            formSuccess.classList.add('hidden');
+            formError.classList.add('hidden');
+
+            const formData = new FormData(contactForm);
+            
+            try {
+                // Netlify Forms handles submission automatically
+                const response = await fetch('/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams(formData).toString()
+                });
+
+                if (response.status === 200) {
+                    formSuccess.classList.remove('hidden');
+                    contactForm.reset();
+                    setTimeout(closeModal, 2000);
+                } else {
+                    formError.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Form submission error:', error);
+                formError.classList.remove('hidden');
+            }
+        });
+
+        // PDF Viewer Modal Management
+        const pdfModal = document.getElementById('pdf-modal');
+        const pdfFrame = document.getElementById('pdf-frame');
+        const downloadPdfBtn = null;
+        const openCvModalHero = document.getElementById('open-cv-modal-hero');
+        const openCvModalParcours = document.getElementById('open-cv-modal-parcours');
+        const openCvModalFooter = document.getElementById('open-cv-modal-footer');
+        const closePdfModalBtn = document.getElementById('close-pdf-modal');
+
+        // PDF file path
+        const pdfPath = 'assets/pdf/CV Ronan Ottini_compressed.pdf';
+
+        // Open PDF modal
+        const openPdfModal = () => {
+            pdfModal.classList.remove('hidden');
+            pdfModal.classList.add('flex');
+
+            // Force iframe reload
+            pdfFrame.src = '';
+
+            setTimeout(() => {
+                // Hide PDF toolbar and force fit width
+                pdfFrame.src = `${pdfPath}#toolbar=0&navpanes=0&scrollbar=0&zoom=page-width`;
+            }, 50);
+
+            // Prevent background scroll
+            document.body.style.overflow = 'hidden';
+        };
+
+        // Close PDF modal
+        const closePdfModal = () => {
+            pdfModal.classList.add('hidden');
+            pdfModal.classList.remove('flex');
+            setTimeout(() => {
+                pdfFrame.src = '';
+            }, 100);
+            document.body.style.overflow = 'auto';
+        };
+
+        // Event listeners for PDF modal
+        if (openCvModalHero) {
+            openCvModalHero.addEventListener('click', openPdfModal);
+        }
+        if (openCvModalParcours) {
+            openCvModalParcours.addEventListener('click', openPdfModal);
+        }
+        if (openCvModalFooter) {
+            openCvModalFooter.addEventListener('click', openPdfModal);
+        }
+        if (closePdfModalBtn) {
+            closePdfModalBtn.addEventListener('click', closePdfModal);
+        }
+
+        // Close PDF modal when clicking outside
+        pdfModal.addEventListener('click', (e) => {
+            if (e.target === pdfModal) {
+                closePdfModal();
+            }
+        });
+
+        // Close PDF modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !pdfModal.classList.contains('hidden')) {
+                closePdfModal();
+            }
+        });
+
+        // SECTION SNAP CONTROL HYBRIDE
+        // Snap uniquement sur les 3 premières sections.
+        // À partir du portfolio : scroll libre naturel.
+        const snapSections = [
+            document.getElementById('hero'),
+            document.getElementById('expertise'),
+            document.getElementById('parcours')
+        ];
+
+        const portfolioSection = document.getElementById('portfolio');
+
+        let currentSectionIndex = 0;
+        let isAnimatingSection = false;
+
+        const goToSection = (index) => {
+            if (index < 0 || index >= snapSections.length) return;
+
+            currentSectionIndex = index;
+            isAnimatingSection = true;
+
+            snapSections[index].scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+
+            setTimeout(() => {
+                isAnimatingSection = false;
+            }, 850);
+        };
+
+        window.addEventListener(
+            'wheel',
+            (e) => {
+                const portfolioRect = portfolioSection.getBoundingClientRect();
+                const contactRect = contactSection.getBoundingClientRect();
+                const isPortfolioOrContactVisible =
+                    (portfolioRect.top < window.innerHeight && portfolioRect.bottom > 0) ||
+                    (contactRect.top < window.innerHeight && contactRect.bottom > 0);
+
+                // Dès qu'on est sur Réalisations ou Contact, revenir à un scroll classique.
+                if (isPortfolioOrContactVisible) {
+                    return;
+                }
+
+                if (isAnimatingSection) {
+                    e.preventDefault();
+                    return;
+                }
+
+                const delta = e.deltaY;
+
+                if (Math.abs(delta) < 30) return;
+
+                e.preventDefault();
+
+                if (delta > 0 && currentSectionIndex < snapSections.length - 1) {
+                    goToSection(currentSectionIndex + 1);
+                }
+
+                // Transition naturelle vers portfolio
+                else if (delta > 0 && currentSectionIndex === snapSections.length - 1) {
+                    portfolioSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+
+                if (delta < 0 && currentSectionIndex > 0) {
+                    goToSection(currentSectionIndex - 1);
+                }
+            },
+            { passive: false }
+        );
+
+        window.addEventListener('scroll', () => {
+            for (let i = snapSections.length - 1; i >= 0; i--) {
+                if (window.scrollY >= snapSections[i].offsetTop - 120) {
+                    currentSectionIndex = i;
+                    break;
+                }
+            }
+        });
+
+        // Hide navigation buttons when on corresponding sections
+        const navPortfolio = document.getElementById('nav-portfolio');
+        const navContact = document.getElementById('nav-contact');
+        const contactSection = document.getElementById('contact');
+
+        const navObserverOptions = {
+            threshold: 0.3,
+            rootMargin: '-10% 0px -10% 0px'
+        };
+
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.id === 'portfolio') {
+                        navPortfolio.style.opacity = '0';
+                        navPortfolio.style.pointerEvents = 'none';
+                    } else if (entry.target.id === 'contact') {
+                        navContact.style.opacity = '0';
+                        navContact.style.pointerEvents = 'none';
+                    }
+                } else {
+                    if (entry.target.id === 'portfolio') {
+                        navPortfolio.style.opacity = '1';
+                        navPortfolio.style.pointerEvents = 'auto';
+                    } else if (entry.target.id === 'contact') {
+                        navContact.style.opacity = '1';
+                        navContact.style.pointerEvents = 'auto';
+                    }
+                }
+            });
+        }, navObserverOptions);
+
+        if (portfolioSection) navObserver.observe(portfolioSection);
+        if (contactSection) navObserver.observe(contactSection);
+
+        // Responsive A4 sizing
+        const resizePdfFrame = () => {
+            if (!pdfFrame) return;
+
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+
+            // True A4 ratio
+            const a4Ratio = 1 / 1.4142;
+
+            let width;
+            let height;
+
+            // Desktop: fixed A4 feeling
+            if (viewportWidth >= 1024) {
+                height = Math.min(viewportHeight * 0.92, 1200);
+                width = height * a4Ratio;
+            } else {
+                // Mobile/tablet: adapt to screen width
+                width = Math.min(viewportWidth - 24, 900);
+                height = width / a4Ratio;
+            }
+
+            pdfFrame.style.width = `${width}px`;
+            pdfFrame.style.height = `${height}px`;
+            pdfFrame.style.maxWidth = '100%';
+            pdfFrame.style.border = 'none';
+            pdfFrame.style.boxShadow = '0 0 60px rgba(255,255,255,0.12), 0 30px 80px rgba(0,0,0,0.55)';
+            pdfFrame.style.borderRadius = '2px';
+            pdfFrame.style.background = 'transparent';
+            pdfFrame.style.backgroundColor = 'transparent';
+        }
+
+        window.addEventListener('resize', resizePdfFrame);
+        resizePdfFrame();
+        });
+    </script>
 </body>
 </html>
-
-

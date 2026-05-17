@@ -1,5 +1,6 @@
-# InCitta — https://www.incitta.eu
+# Portfolio Ronan Ottini — https://ronanottini.fr
+# Société éditrice : InCitta (SASU)
 User-agent: *
 Allow: /
 
-Sitemap: https://www.incitta.eu/sitemap.xml
+Sitemap: https://ronanottini.fr/sitemap.xml

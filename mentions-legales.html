@@ -3,70 +3,120 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
- <title>Mentions Légales InCitta</title>
+ <title>Mentions légales — ronanottini.fr</title>
  <link rel="icon" type="image/webp" href="assets/Logo/Logo InCitta.png">
 <link rel="stylesheet" href="styles.css">
 <style>
 .logo-img{max-height:48px;width:auto;height:auto;display:block}
 
-/* Mentions légales – harmonisation design */
-.legal-section{
-  width: 100%;
+body{
+  background: #f7f7f2;
+  color: #0C2D24;
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, sans-serif;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.legal-section .container{
-  width: min(100% - 40px, 1100px);
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.legal-content{
-  background: rgba(255,255,255,0.78);
-  border: 1px solid rgba(5,59,59,0.12);
-  border-radius: 18px;
-  padding: 1.6rem;
-  box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(10px);
+  justify-content: center;
+  align-items: flex-start;
+  padding: 5rem 1.5rem;
   box-sizing: border-box;
 }
 
+.legal-wrapper{
+  width: 100%;
+  max-width: 980px;
+}
+
+.back-link{
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 2rem;
+  color: rgba(12,45,36,0.72);
+  text-decoration: none;
+  font-size: .95rem;
+  transition: all .3s ease;
+}
+
+.back-link:hover{
+  color: #0b6b58;
+  transform: translateX(-2px);
+}
+
+.legal-content{
+  background: rgba(255,255,255,0.72);
+  border: 1px solid rgba(12,45,36,0.06);
+  border-radius: 2rem;
+  padding: 3rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 40px rgba(12,45,36,0.04);
+}
+
 .legal-main-title{
-  font-size: clamp(1.6rem, 2.6vw, 2rem);
-  color: var(--primary);
+  font-size: clamp(2.4rem,5vw,4.2rem);
+  line-height: .95;
+  letter-spacing: -0.05em;
   font-weight: 800;
-  letter-spacing: -0.01em;
-  margin-bottom: .25rem;
-  text-align: center;
+  margin-bottom: 1rem;
+  text-align: left;
+  color: #0C2D24;
 }
 
 .legal-subtitle{
-  color: var(--muted);
-  margin-bottom: 1.25rem;
-  text-align: center;
-  max-width: none;
+  font-size: 1.05rem;
+  color: rgba(12,45,36,0.58);
+  margin-bottom: 3rem;
+  line-height: 1.7;
 }
 
 .legal-item{
-  margin-top: 1.1rem;
+  padding-top: 1.75rem;
+  margin-top: 1.75rem;
+  border-top: 1px solid rgba(12,45,36,0.06);
+}
+
+.legal-item:first-of-type{
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0;
 }
 
 .legal-item h2{
-  font-size: 1.05rem;
-  color: var(--primary);
-  margin-bottom: .35rem;
-  text-align: center;
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  color: #0C2D24;
+  letter-spacing: -0.02em;
 }
 
-/* Paragraphes : pleine largeur du bloc + justification (surcharge .container p de styles.css) */
-.legal-content .legal-item p{
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  max-width: none;
+.legal-item p{
+  color: rgba(12,45,36,0.76);
+  line-height: 1.9;
+  margin-bottom: 1rem;
+}
+
+.legal-item a{
+  color: #0b6b58;
+  text-decoration: none;
+}
+
+.legal-item a:hover{
+  text-decoration: underline;
+}
+
+@media (max-width: 768px){
+  body{
+    padding: 2rem 1rem;
+  }
+
+  .legal-content{
+    padding: 2rem 1.4rem;
+    border-radius: 1.5rem;
+  }
+
+  .legal-main-title{
+    font-size: 2.5rem;
+  }
 }
 </style>
  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -75,7 +125,7 @@
  <!-- PWA Meta Tags -->
  <link rel="manifest" href="manifest.json">
  <meta name="theme-color" content="#003333">
- <meta name="description" content="Mentions légales — InCitta, cabinet d'études en aménagement du territoire.">
+ <meta name="description" content="Mentions légales du site ronanottini.fr — informations juridiques, hébergement, propriété intellectuelle et confidentialité.">
  <meta name="robots" content="index, follow">
  <meta name="mobile-web-app-capable" content="yes">
  <meta name="apple-mobile-web-app-capable" content="yes">
@@ -83,120 +133,91 @@
  <meta name="apple-mobile-web-app-title" content="InCitta">
 </head>
 <body>
- <!-- Navigation -->
- <nav class="navbar">
- <div class="nav-container">
- <div class="nav-logo">
-<a href="index.html">
-<img src="assets/Logo/Logo InCitta.png" alt="Logo InCitta" class="logo-img">
- </a>
- </div>
-<ul class="nav-menu">
-<li class="nav-item">
-<a href="index.html" class="nav-link">Accueil</a>
-</li>
-<li class="nav-item">
-<a href="a-propos.html" class="nav-link">A propos</a>
-</li>
-<li class="nav-item">
- <a href="synergies.html" class="nav-link">Synergies</a>
-</li>
-<li class="nav-item">
- <a href="inconcertta.html" class="nav-link">InConcertta</a>
-</li>
-<li class="nav-item">
-<a href="contact.html" class="nav-link">Contact</a>
-</li>
-</ul>
- <button class="hamburger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
- <span class="bar"></span>
- <span class="bar"></span>
- <span class="bar"></span>
- </button>
- </div>
- </nav>
 
-<!-- Title moved above legal content -->
- <section class="legal-section">
- <div class="container">
- <div class="legal-content">
-      <h1 class="legal-main-title">Mentions Légales</h1>
-      <p class="legal-subtitle">Informations légales et politique de confidentialité</p>
-      <!-- Contenu des mentions légales -->
- <div class="legal-item">
-  <h2>Conditions d'utilisation</h2>
-  <p>L’utilisation du présent site implique l’acceptation pleine et entière des conditions générales d’utilisation décrites ci-après. Ces conditions d’utilisation sont susceptibles d’être modifiées ou complétées à tout moment.</p>
- </div>
+<div class="legal-wrapper fade-in">
+  <a href="index.html" class="back-link">
+    ← Retour à l’accueil
+  </a>
 
- <div class="legal-item">
-  <h2>Informations</h2>
-  <p>Les informations et documents du site sont présentés à titre indicatif, sans caractère exhaustif, et ne peuvent engager la responsabilité du propriétaire du site. Le propriétaire du site ne peut être tenu responsable des dommages directs et indirects consécutifs à l’accès au site.</p>
- </div>
+  <section class="legal-content">
+    <h1 class="legal-main-title">Mentions légales</h1>
+    <p class="legal-subtitle">
+      Informations juridiques relatives au site ronanottini.fr, à son hébergement, à la propriété intellectuelle et à la gestion des données.
+    </p>
 
- <div class="legal-item">
-  <h2>Interactivité</h2>
-  <p>Les utilisateurs du site peuvent y déposer du contenu, apparaissant sur le site dans des espaces dédiés (notamment via les commentaires). Le contenu déposé reste sous la responsabilité de leurs auteurs, qui en assument pleinement l’entière responsabilité juridique. Le propriétaire du site se réserve néanmoins le droit de retirer sans préavis et sans justification tout contenu déposé par les utilisateurs qui ne satisferait pas à la charte déontologique du site ou à la législation en vigueur.</p>
- </div>
-
- <div class="legal-item">
- <h2>Propriété intellectuelle</h2>
-  <p>Sauf mention contraire, tous les éléments accessibles sur le site (textes, images, graphismes, logo, icônes, sons, logiciels, etc.) restent la propriété exclusive de leurs auteurs, en ce qui concerne les droits de propriété intellectuelle ou les droits d’usage.</p>
-  <p>Toute reproduction, représentation, modification, publication, adaptation de tout ou partie des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite, sauf autorisation écrite préalable de l’auteur.</p>
-  <p>Toute exploitation non autorisée du site ou de l’un quelconque des éléments qu’il contient est considérée comme constitutive d’une contrefaçon et passible de poursuites. Les marques et logos reproduits sur le site sont déposés par les sociétés qui en sont propriétaires.</p>
- </div>
-
- <div class="legal-item">
-  <h2>Liens</h2>
-  <p><strong>Liens sortants :</strong> Le propriétaire du site décline toute responsabilité et n’est pas engagé par le référencement via des liens hypertextes, de ressources tierces présentes sur le réseau Internet, tant en ce qui concerne leur contenu que leur pertinence.</p>
-  <p><strong>Liens entrants :</strong> Le propriétaire du site autorise les liens hypertextes vers l’une des pages de ce site, à condition que ceux-ci ouvrent une nouvelle fenêtre et soient présentés de manière non-équivoque afin d’éviter tout risque de confusion entre le site citant et le propriétaire du site ainsi que toute présentation tendancieuse, ou contraire aux lois en vigueur.</p>
-  <p>Le propriétaire du site se réserve le droit de demander la suppression d’un lien s’il estime que le site source ne respecte pas les règles ainsi définies.</p>
- </div>
-
- <div class="legal-item">
-  <h2>Confidentialité</h2>
-  <p>Le site ne recueille pas d’informations personnelles hormis les informations transmises par vos soins dans la partie contact. Le site n’est pas assujetti à déclaration à la CNIL.</p>
-  <p>Pour des statistiques de fréquentation <strong>agrégées</strong>, le site peut s’appuyer sur le service <strong>GoatCounter</strong> (données hébergées dans l’Union européenne). Ce dispositif ne dépose pas de cookie de mesure sur votre navigateur à cette fin et ne vise pas à vous identifier personnellement. Pour en savoir plus : <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">politique de confidentialité GoatCounter</a>.</p>
-  <p>Tout utilisateur dispose d’un droit d’accès, de rectification et d’opposition aux données personnelles le concernant, en effectuant sa demande écrite et signée, accompagnée d’une preuve d’identité.</p>
- </div>
-
- <div class="legal-item">
-  <h2>Hébergement</h2>
-  <p>
-    Le site est hébergé par <strong>Netlify, Inc.</strong>
-  </p>
-  <p>
-    <strong>Netlify, Inc.</strong><br>
-    101 2nd Street<br>
-    San Francisco, CA 94105<br>
-    États-Unis
-  </p>
-  <p>
-    <a href="https://www.netlify.com/" target="_blank" rel="noopener noreferrer">netlify.com</a> — <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a>
-  </p>
- </div>
-
- <div class="legal-item">
-  <h2>Informations légales</h2>
-  <p><strong>Nom de la société :</strong> InCitta (société par actions simplifiée unipersonnelle)</p>
-  <p><strong>Siège social :</strong> 26 rue Jean-Baptiste TRANNOY - 80 000 AMIENS</p>
-  <p><strong>Coordonnées :</strong> <a href="mailto:contact@incitta.eu">contact@incitta.eu</a></p>
-  <p><strong>Numéro d'identification de l'entreprise :</strong> 944 636 638</p>
-  <p><strong>Autorité de régulation :</strong> R.C.S. Amiens</p>
- </div>
- </div>
- </div>
- </section>
-
-<footer class="footer footer--site">
-  <div class="container">
-    <div class="footer-site-inner">
-      <img src="assets/Logo/LogoPied.png" alt="InCitta" class="footer-logo">
-      <p class="footer-site-copy">&copy; 2026 InCitta. Tous droits réservés. | <a href="mentions-legales.html">Mentions légales</a></p>
-      <p class="footer-site-admin"><a href="admin/auth-page.html">Me connecter</a></p>
+    <div class="legal-item">
+      <h2>1. Éditeur du site</h2>
+      <p>
+        Le site <strong>ronanottini.fr</strong> est édité par <strong>Ronan Ottini</strong>, agissant pour le compte de la société <strong>InCitta</strong>.
+      </p>
+      <p><strong>Forme juridique :</strong> SASU (Société par actions simplifiée unipersonnelle)</p>
+      <p><strong>Siège social :</strong> 26 rue Jean-Baptiste TRANNOY, 80 000 AMIENS</p>
+      <p><strong>SIREN :</strong> 944 636 638 (R.C.S. Amiens)</p>
+      <p><strong>Contact :</strong> <a href="mailto:contact@incitta.eu">contact@incitta.eu</a></p>
     </div>
-  </div>
-</footer>
 
-  <script type="module" src="js/main.js"></script>
+    <div class="legal-item">
+      <h2>2. Directeur de la publication</h2>
+      <p>
+        Le responsable de la publication est <strong>Ronan Ottini</strong>, en sa qualité de dirigeant de la société <strong>InCitta</strong>.
+      </p>
+    </div>
+
+    <div class="legal-item">
+      <h2>3. Hébergement</h2>
+      <p>Le site est hébergé par <strong>Netlify, Inc.</strong></p>
+      <p><strong>Adresse :</strong> 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis</p>
+      <p>
+        <strong>Site web :</strong>
+        <a href="https://www.netlify.com/" target="_blank" rel="noopener noreferrer">www.netlify.com</a>
+      </p>
+    </div>
+
+    <div class="legal-item">
+      <h2>4. Propriété intellectuelle</h2>
+      <p>
+        L'ensemble du contenu de ce site (textes, graphismes, logos, codes sources, design et photographies) est la propriété exclusive de <strong>Ronan Ottini / InCitta</strong>, sauf mention contraire.
+      </p>
+      <p>
+        Toute reproduction, distribution, modification ou publication de ces différents éléments est strictement interdite sans l'accord exprès par écrit de l'auteur.
+      </p>
+      <p>
+        Le design du site a été conçu et développé par <strong>Ronan Ottini</strong>.
+      </p>
+    </div>
+
+    <div class="legal-item">
+      <h2>5. Données personnelles et cookies</h2>
+      <p>
+        Le site <strong>ronanottini.fr</strong> est un portfolio de présentation et n'a pas pour vocation de collecter des données personnelles à des fins commerciales.
+      </p>
+      <p>
+        <strong>Formulaire de contact :</strong> Les informations transmises via d'éventuels formulaires ou par e-mail sont uniquement utilisées pour répondre à vos demandes et ne sont jamais cédées à des tiers.
+      </p>
+      <p>
+        <strong>Mesure d’audience :</strong> Le site utilise
+        <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter</a>,
+        un outil de statistiques respectueux de la vie privée (données agrégées, sans cookie publicitaire ni reciblage).
+        Politique : <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener noreferrer">goatcounter.com/privacy</a>.
+      </p>
+      <p>
+        <strong>Cookies :</strong> Seuls des cookies techniques éventuellement nécessaires à la navigation peuvent être utilisés. Aucun système de tracking publicitaire n’est employé.
+      </p>
+    </div>
+
+    <div class="legal-item">
+      <h2>6. Droit applicable</h2>
+      <p>Les présentes mentions sont régies par le droit français.</p>
+      <p>
+        En cas de litige, et après échec de toute tentative de recherche d'une solution amiable, les tribunaux français seront seuls compétents pour connaître de ce litige.
+      </p>
+    </div>
+  </section>
+</div>
+
+  <script type="module">
+    import { initGoatCounter } from './js/goatcounter.js';
+    initGoatCounter();
+  </script>
 </body>
 </html>

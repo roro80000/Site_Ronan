@@ -1,17 +1,9 @@
-# Déploiement Netlify — Site InCitta (statique, pas de build)
+# Déploiement Netlify — Portfolio ronanottini.fr (statique, pas de build)
+# Édité par Ronan Ottini · société éditrice : InCitta (SASU)
 [build]
   publish = "."
-
-# Redirections
-[[redirects]]
-  from = "/actualites"
-  to = "/synergies.html"
-  status = 302
-
-[[redirects]]
-  from = "/actualites.html"
-  to = "/synergies.html"
-  status = 302
+  # Ignore les builds Git automatiques : publication uniquement via `scripts/deploy-netlify.sh`
+  ignore = "exit 0"
 
 # En-têtes de sécurité et cache
 [[headers]]
@@ -26,7 +18,7 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000, immutable"
 
-# PDFs: éviter les effets de cache "immutable"
+# PDFs : éviter les effets de cache « immutable »
 [[headers]]
   for = "/assets/**/*.pdf"
   [headers.values]

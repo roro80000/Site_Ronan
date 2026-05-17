@@ -1,35 +1,38 @@
-<!-- ========================= 
-     BALISES SEO – Template InCitta (à copier dans <head>)
+<!-- =========================
+     BALISES SEO – Template ronanottini.fr (à copier dans <head>)
+     Portfolio de Ronan Ottini · édité au nom de la société InCitta (SASU)
 ========================= -->
 
 <!-- Meta Description (150-160 caractères) -->
-<meta name="description" content="[Description claire et concise de la page InCitta : aménagement du territoire, concertation, évaluation, ingénierie territoriale]">
+<meta name="description" content="[Description claire : stratégie territoriale, concertation, design graphique, développement web — portfolio de Ronan Ottini]">
 
-<!-- Keywords (optionnel mais utile) -->
-<meta name="keywords" content="aménagement du territoire, concertation citoyenne, évaluation des politiques publiques, ingénierie territoriale, InCitta">
+<!-- Keywords (optionnel) -->
+<meta name="keywords" content="Ronan Ottini, portfolio, stratégie territoriale, concertation citoyenne, design, développement web, urbanisme, InConcertta, InCitta">
 
-<!-- URL Canonique -->
-<link rel="canonical" href="https://www.incitta.eu/[nom-page].html">
+<meta name="author" content="Ronan Ottini">
+
+<!-- URL canonique -->
+<link rel="canonical" href="https://ronanottini.fr/[nom-page].html">
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.incitta.eu/[nom-page].html">
-<meta property="og:title" content="[Titre de la page] – InCitta">
+<meta property="og:url" content="https://ronanottini.fr/[nom-page].html">
+<meta property="og:title" content="[Titre de la page] – Ronan Ottini">
 <meta property="og:description" content="[Description courte pour réseaux sociaux]">
-<meta property="og:image" content="https://www.incitta.eu/assets/Logo/Logo%20InCitta.png">
+<meta property="og:image" content="https://ronanottini.fr/assets/images/CV%20Ronan%20Ottini%20sans%20photo.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:site_name" content="InCitta">
+<meta property="og:site_name" content="Ronan Ottini">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://www.incitta.eu/[nom-page].html">
-<meta name="twitter:title" content="[Titre de la page] – InCitta">
+<meta name="twitter:url" content="https://ronanottini.fr/[nom-page].html">
+<meta name="twitter:title" content="[Titre de la page] – Ronan Ottini">
 <meta name="twitter:description" content="[Description courte pour Twitter]">
-<meta name="twitter:image" content="https://www.incitta.eu/assets/Logo/Logo%20InCitta.png">
+<meta name="twitter:image" content="https://ronanottini.fr/assets/images/CV%20Ronan%20Ottini%20sans%20photo.png">
 
-<!-- BreadcrumbList (pour pages internes) -->
+<!-- BreadcrumbList (pages internes) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,14 +41,35 @@
     "@type": "ListItem",
     "position": 1,
     "name": "Accueil",
-    "item": "https://www.incitta.eu/"
+    "item": "https://ronanottini.fr/"
   },{
     "@type": "ListItem",
     "position": 2,
     "name": "[Nom de la page]",
-    "item": "https://www.incitta.eu/[nom-page].html"
+    "item": "https://ronanottini.fr/[nom-page].html"
   }]
 }
 </script>
 
-<!-- Schema recommandé pour InCitta : Organization / LocalBusiness (pas Restaurant) -->
+<!-- Schéma recommandé : Person (portfolio) + Organization pour InCitta (éditeur légal) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ronan Ottini",
+  "url": "https://ronanottini.fr/",
+  "jobTitle": "Stratégie territoriale, design & développement",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "InCitta",
+    "legalName": "InCitta",
+    "url": "https://incitta.eu/"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Amiens",
+    "addressRegion": "Hauts-de-France",
+    "addressCountry": "FR"
+  }
+}
+</script>

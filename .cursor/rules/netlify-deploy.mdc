@@ -1,0 +1,28 @@
+---
+description: Déploiement Netlify ronanottini.fr — uniquement sur demande explicite
+alwaysApply: true
+---
+
+# Déploiement Netlify (ronanottini.fr)
+
+## Règle impérative
+
+- **Ne jamais** lancer un déploiement Netlify de ta propre initiative, après une modification de code, ni à la fin d’une tâche « pour publier ».
+- **Déployer uniquement** lorsque l’utilisateur le demande explicitement (ex. : « déploie », « mets en prod », « publie sur Netlify », « lance le déploiement »).
+
+## Quand l’utilisateur demande un déploiement
+
+1. Vérifier que les changements locaux sont cohérents (pas de fichiers manquants évidents).
+2. Exécuter depuis la racine du projet :
+   ```bash
+   chmod +x scripts/deploy-netlify.sh && ./scripts/deploy-netlify.sh "Description courte du déploiement"
+   ```
+3. Confirmer le succès et rappeler l’URL : https://ronanottini.fr
+
+## En cas d’échec
+
+- CLI absente : `brew install netlify-cli`
+- Non connecté : `netlify login`
+- Projet non lié : `netlify link --id 90da4e6a-44fc-4de7-a6de-a331b28d6353 --name ronanottini`
+
+Ne pas pousser sur Git ni modifier la config Netlify sans que l’utilisateur le demande.
